@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.env
+*.log
+.vscode/
+.idea/
+
+# Portable Postgres/Redis binaries + data used for local smoke-testing
+# without Docker. Not part of the deliverable (docker-compose.yml is).
+.local-infra/

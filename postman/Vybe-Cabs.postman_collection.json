@@ -1,0 +1,147 @@
+{
+  "info": {
+    "name": "Vybe Cabs — Real-Time Driver Allocation",
+    "description": "Core endpoints for the driver allocation system. Set the baseUrl, driverId, driverId2, driverId3 and rideId collection variables as you go (or use the Postman console to copy ids out of responses).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "driverId", "value": "" },
+    { "key": "driverId2", "value": "" },
+    { "key": "driverId3", "value": "" },
+    { "key": "rideId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Register Driver 1",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/drivers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Asha\",\n  \"lat\": 12.9716,\n  \"lng\": 77.5946\n}"
+        }
+      }
+    },
+    {
+      "name": "Register Driver 2",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/drivers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ravi\",\n  \"lat\": 12.9720,\n  \"lng\": 77.5950\n}"
+        }
+      }
+    },
+    {
+      "name": "Register Driver 3",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/drivers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Meera\",\n  \"lat\": 12.9710,\n  \"lng\": 77.5940\n}"
+        }
+      }
+    },
+    {
+      "name": "Mark Driver AVAILABLE",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/drivers/{{driverId}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"AVAILABLE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Update Driver Location",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/drivers/{{driverId}}/location",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lat\": 12.9720,\n  \"lng\": 77.5950\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Driver",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/drivers/{{driverId}}"
+      }
+    },
+    {
+      "name": "Find Nearby Available Drivers (debug)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/drivers/nearby?lat=12.9716&lng=77.5946&radiusKm=5&limit=10"
+      }
+    },
+    {
+      "name": "Request Ride",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/rides",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"riderId\": \"rider-1\",\n  \"pickupLat\": 12.9716,\n  \"pickupLng\": 77.5946\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Ride",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/rides/{{rideId}}"
+      }
+    },
+    {
+      "name": "Get Ride Offers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/rides/{{rideId}}/offers"
+      }
+    },
+    {
+      "name": "Get Ride Notification Log",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/rides/{{rideId}}/notifications"
+      }
+    },
+    {
+      "name": "Driver Accepts Ride",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/rides/{{rideId}}/accept",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"driverId\": \"{{driverId}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Driver Rejects Ride",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/rides/{{rideId}}/reject",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"driverId\": \"{{driverId}}\"\n}"
+        }
+      }
+    }
+  ]
+}
